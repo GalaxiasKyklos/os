@@ -65,6 +65,13 @@ ls -lar
 # it cool for a negligible throughput loss.
 systemctl enable nvidia-power-cap.service
 
+# Arm an 08:00 RTC wake alarm before every suspend (hook from root/). No
+# enable step: systemd-sleep executes system-sleep.d hooks as root on its own.
+test -x /usr/lib/systemd/system-sleep/80-rtc-wake-8am.sh || {
+    echo "rtc wake hook missing or not executable" >&2
+    exit 1
+}
+
 systemctl enable podman.socket
 
 dnf5 clean all
