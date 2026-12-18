@@ -60,6 +60,11 @@ systemctl --global enable appimage-integrator.service
 
 ls -lar
 
+# Cap the NVIDIA power limit at boot (unit from root/). The stock 420 W cap
+# lets the GPU thermally throttle during sustained LLM inference; 350 W keeps
+# it cool for a negligible throughput loss.
+systemctl enable nvidia-power-cap.service
+
 systemctl enable podman.socket
 
 dnf5 clean all
