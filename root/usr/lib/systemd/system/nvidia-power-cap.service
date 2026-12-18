@@ -1,0 +1,15 @@
+[Unit]
+# The RTX 3090 thermally throttles under sustained LLM inference at the stock
+# 420 W cap. Capping at 350 W costs <5% decode throughput and keeps the card
+# out of SW thermal slowdown (see nvidia-smi -q -d PERFORMANCE).
+Description=Cap NVIDIA GPU power limit for sustained LLM inference
+After=nvidia-persistenced.service
+ConditionPathExists=/usr/bin/nvidia-smi
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nvidia-smi -pl 350
+
+[Install]
+WantedBy=multi-user.target
