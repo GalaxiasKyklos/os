@@ -15,14 +15,19 @@ dnf5 install -y "${PACKAGES[@]}"
 
 if [ "${ENABLE_ZFS}" = "true" ]; then
     # ZFS: kmod plus userland tools built against this image's kernel by the
-    # zfs-builder stage. Pools are imported and mounted manually, not at boot.
+    # zfs-builder stage.
     dnf5 install -y /tmp/zfs-rpms/*.rpm
 
     KERNEL_VERSION="$(rpm -q kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
     depmod -a "${KERNEL_VERSION}"
 
-    # Load the module at boot so pools can be imported without manual modprobe.
+    # Load the module at boot and import/mount pools automatically. zfs-load-key
+    # reads the keylocation of encrypted filesystems from the root disk, which
+    # TPM2 unlocks before local filesystems are available, so encrypted
+    # datasets come back at boot as well.
     echo "zfs" > /etc/modules-load.d/zfs.conf
+    systemctl enable zfs-import-cache.service zfs-load-key.service \
+        zfs-mount.service zfs-zed.service
 fi
 
 # Keychron mouse battery reporting, built by the keychron-battery-builder
