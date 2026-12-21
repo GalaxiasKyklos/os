@@ -28,11 +28,10 @@ introduced downloads the whole image once.
 This image bundles OpenZFS so ZFS pools (for example a drive holding a
 [Restic](https://restic.net/) repository) can be imported and mounted.
 
-> [!IMPORTANT]
-> ZFS is currently **disabled** (`ARG ENABLE_ZFS="false"` in the `Containerfile`)
-> because Bazzite `stable` ships Linux 7.3 and no OpenZFS release supports it
-> yet. While disabled, the ZFS build and CI cache steps are skipped and the
-> image is built from `stable`. Set `ENABLE_ZFS` to `"true"` to re-enable it.
+> ZFS is enabled (`ARG ENABLE_ZFS="true"` in the `Containerfile`) with
+> OpenZFS 2.4.5, the first release supporting the Linux 7.3 kernel that Bazzite
+> `stable` ships. While disabled, the ZFS build and CI cache steps are skipped.
+> Set `ENABLE_ZFS` to `"false"` to turn it off.
 
 Universal Blue only publishes prebuilt ZFS kmods for the `coreos-stable`,
 `coreos-testing`, `longterm` and `centos` kernel flavors, and Bazzite ships the

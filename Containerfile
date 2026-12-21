@@ -2,13 +2,13 @@
 ARG SOURCE_IMAGE="bazzite-gnome-nvidia-open"
 ARG SOURCE_TAG="stable"
 
-# Set to "true" to build and install ZFS. Disabled while no OpenZFS release
-# supports the kernel shipped by Bazzite stable.
-ARG ENABLE_ZFS="false"
+# Set to "false" to skip building and installing ZFS.
+ARG ENABLE_ZFS="true"
 
 # OpenZFS release used to build the kernel module. It must support the kernel
 # shipped by the base image (see Linux-Maximum in the OpenZFS META file).
-ARG ZFS_VERSION="2.4.4"
+# 2.4.5 is the first release supporting Linux 7.3 (see zfs-2.4.5 release notes).
+ARG ZFS_VERSION="2.4.5"
 
 # Throwaway stage that compiles the ZFS kmod against the base image kernel, so
 # that the build tooling never reaches the final image.
