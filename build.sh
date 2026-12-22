@@ -22,9 +22,10 @@ if [ "${ENABLE_ZFS}" = "true" ]; then
     depmod -a "${KERNEL_VERSION}"
 
     # Load the module at boot and import/mount pools automatically. The custom
-    # zfs-load-key unit (OpenZFS ships no such unit) reads the keylocation of
-    # encrypted filesystems from the root disk, which TPM2 unlocks before local
-    # filesystems are available, so encrypted datasets come back at boot too.
+    # zfs-load-key unit in /etc (OpenZFS ships none and masks the name in
+    # /usr/lib) reads the keylocation of encrypted filesystems from the root
+    # disk, which TPM2 unlocks before local filesystems are available, so
+    # encrypted datasets come back at boot too.
     echo "zfs" > /etc/modules-load.d/zfs.conf
     systemctl enable zfs-import-cache.service zfs-mount.service zfs-zed.service \
         zfs-load-key.service

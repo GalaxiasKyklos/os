@@ -50,9 +50,10 @@ kernel. The build fails with an explicit message when the kernel moves past the
 release that supports the new kernel.
 
 The module is autoloaded at boot and `zfs-import-cache`, `zfs-mount` and
-`zfs-zed` are enabled, plus a custom `zfs-load-key` unit (OpenZFS ships no
-such unit) so encrypted datasets unlock automatically. Previously imported
-pools come back by themselves:
+`zfs-zed` are enabled, plus a custom `zfs-load-key` unit under
+`/etc/systemd/system` (OpenZFS ships no such unit and masks the name in
+`/usr/lib`, but `/etc` takes precedence) so encrypted datasets unlock
+automatically. Previously imported pools come back by themselves:
 
 ```bash
 sudo zpool import <pool>
