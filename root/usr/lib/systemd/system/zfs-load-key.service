@@ -1,0 +1,19 @@
+[Unit]
+# OpenZFS does not ship a load-key unit, so encrypted datasets would never
+# unlock at boot. This unit loads the keys of every imported pool. The
+# keylocation of the backup pool points at a file on the root disk, which
+# TPM2 decrypts before local filesystems are available.
+Description=Load ZFS encryption keys
+Documentation=man:zfsloadkey(8)
+Wants=zfs-import-cache.service
+After=zfs-import-cache.service local-fs.target
+Before=zfs-mount.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# No-op when no pool is imported (fresh install), so boot never stalls.
+ExecStart=/bin/sh -c 'zpool list -H -o name | while read -r pool; do /usr/sbin/zfs load-key -r "$pool"; done'
+
+[Install]
+WantedBy=multi-user.target

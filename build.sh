@@ -21,13 +21,13 @@ if [ "${ENABLE_ZFS}" = "true" ]; then
     KERNEL_VERSION="$(rpm -q kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
     depmod -a "${KERNEL_VERSION}"
 
-    # Load the module at boot and import/mount pools automatically. zfs-load-key
-    # reads the keylocation of encrypted filesystems from the root disk, which
-    # TPM2 unlocks before local filesystems are available, so encrypted
-    # datasets come back at boot as well.
+    # Load the module at boot and import/mount pools automatically. The custom
+    # zfs-load-key unit (OpenZFS ships no such unit) reads the keylocation of
+    # encrypted filesystems from the root disk, which TPM2 unlocks before local
+    # filesystems are available, so encrypted datasets come back at boot too.
     echo "zfs" > /etc/modules-load.d/zfs.conf
-    systemctl enable zfs-import-cache.service zfs-load-key.service \
-        zfs-mount.service zfs-zed.service
+    systemctl enable zfs-import-cache.service zfs-mount.service zfs-zed.service \
+        zfs-load-key.service
 fi
 
 # Keychron mouse battery reporting, built by the keychron-battery-builder
